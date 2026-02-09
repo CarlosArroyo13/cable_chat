@@ -1,0 +1,23 @@
+<div class="container py-4" style="max-width: 760px;">
+  <h1 class="h3 mb-3">Mini Chat</h1>
+
+  <div id="messages" class="border rounded p-3 mb-3" style="height: 360px; overflow:auto;">
+    <% @messages.each do |m| %>
+      <div class="mb-2">
+        <div class="small text-muted"><%= m.created_at.strftime("%H:%M:%S") %></div>
+        <div><%= m.content %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <%= form_with model: @message, url: messages_path, data: { turbo: false } do |f| %>
+    <div class="input-group">
+      <%= f.text_field :content,
+            class: "form-control",
+            placeholder: "Escribe un mensaje...",
+            autocomplete: "off" %>
+
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  <% end %>
+</div>
